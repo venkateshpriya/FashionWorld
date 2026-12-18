@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion World - Online Shopping</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "DM Sans", sans-serif;
+}
+
+body {
+    background: #fff5f7;
+    color: #333;
+}
+
+/* LOGIN PAGE */
+#loginPage {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #5b263d, #e66a91);
+}
+
+.login-box {
+    width: 360px;
+    max-width: 90%;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+}
+
+.login-logo {
+    width: 100px;
+    height: 100px;
+    margin: auto auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: white;
+    border: 3px solid #e66a91;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.login-box h2 {
+    font-family: "Playfair Display", serif;
+    color: #5b263d;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #e66a91;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #5b263d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login-box button:hover {
+    background: #e66a91;
+}
+
+#errorMessage {
+    color: red;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* MAIN WEBSITE */
+#shopPage {
+    display: none;
+}
+
+/* HEADER */
+header {
+    background: #5b263d;
+    color: white;
+    padding: 15px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.logo h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #ffb6ca;
+}
+
+.search-box input {
+    padding: 10px;
+    width: 190px;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+}
+
+/* HOME BANNER */
+.hero {
+    min-height: 350px;
+    background: linear-gradient(120deg, #5b263d, #e66a91);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+.hero h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.hero button {
+    padding: 12px 28px;
+    background: white;
+    color: #5b263d;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hero button:hover {
+    background: #ffd6e1;
+}
+
+/* SECTIONS */
+section {
+    padding: 45px 5%;
+}
+
+.section-title {
+    font-family: "Playfair Display", serif;
+    text-align: center;
+    color: #5b263d;
+    font-size: 28px;
+    margin-bottom: 28px;
+}
+
+/* PRODUCT GRID */
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* PRODUCT CARD */
+.product {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+    text-align: center;
+    padding-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    transition: transform 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    width: 100%;
+    height: 280px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 8px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+.image-placeholder {
+    display: none;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #999;
+    background: #fceaf0;
+    font-size: 14px;
+    gap: 8px;
+}
+
+.image-placeholder span {
+    font-size: 38px;
+}
+
+.product h3 {
+    color: #5b263d;
+    font-size: 17px;
+    margin: 12px 5px 5px;
+    min-height: 22px;
+}
+
+.product p {
+    font-weight: bold;
+    margin: 7px;
+    color: #333;
+}
+
+.product-buttons {
+    margin-top: 8px;
+}
+
+.product button {
+    padding: 9px 13px;
+    margin: 3px;
+    background: #5b263d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.product button:hover {
+    background: #e66a91;
+}
+
+/* CART AND WISHLIST */
+.item-list {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+    gap: 10px;
+}
+
+.item-row button {
+    background: #e66a91;
+    color: white;
+    border: none;
+    padding: 7px 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.cart-total {
+    text-align: center;
+    margin-top: 20px;
+    color: #5b263d;
+    font-size: 22px;
+}
+
+/* PLACE ORDER */
+.place-order-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.place-order-btn {
+    padding: 12px 35px;
+    background: #5b263d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.place-order-btn:hover {
+    background: #e66a91;
+}
+
+/* CONTACT */
+.contact {
+    background: #fce4ec;
+    text-align: center;
+}
+
+.contact p {
+    margin: 12px;
+}
+
+/* FOOTER */
+footer {
+    background: #5b263d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+/* TABLET */
+@media(max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    header {
+        justify-content: center;
+    }
+}
+
+/* MOBILE */
+@media(max-width: 550px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 300px;
+    }
+
+    .hero h2 {
+        font-size: 29px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .item-row {
+        flex-wrap: wrap;
+    }
+
+    .logo h1 {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+    <div class="login-box">
+
+        <div class="login-logo">
+            <img src="logoo (2).png" alt="Fashion World Logo"
+                 onerror="this.style.display='none';">
+        </div>
+
+        <h2>FASHION WORLD</h2>
+        <p>Welcome! Login to start shopping</p>
+
+        <form onsubmit="login(event)">
+            <input type="text" id="username"
+                   placeholder="Enter Username" required>
+
+            <input type="email" id="email"
+                   placeholder="Enter Email ID" required>
+
+            <input type="password" id="password"
+                   placeholder="Enter Password"
+                   minlength="6" required>
+
+            <button type="submit">LOGIN</button>
+        </form>
+
+        <div id="errorMessage"></div>
+    </div>
+</div>
+
+
+<!-- MAIN SHOPPING WEBSITE -->
+<div id="shopPage">
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="logoo (2).png"
+                     alt="Fashion World Logo"
+                     onerror="this.style.display='none';">
+            </div>
+
+            <h1>FASHION WORLD</h1>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#women">Women</a>
+            <a href="#men">Men</a>
+            <a href="#girlbaby">Girl Baby</a>
+            <a href="#boybaby">Boy Baby</a>
+            <a href="#wishlist">Wishlist</a>
+            <a href="#cart">Add to Cart</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="search-box">
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search products..."
+                   oninput="searchProducts()">
+        </div>
+
+    </header>
+
+
+    <!-- HOME -->
+    <div class="hero" id="home">
+        <h2>Welcome to Fashion World</h2>
+
+        <p>
+            Discover Your Style With Our Latest Fashion Collection
+        </p>
+
+        <button onclick="goToWomen()">
+            SHOP NOW
+        </button>
+    </div>
+
+
+    <!-- WOMEN COLLECTION -->
+    <section id="women">
+        <h2 class="section-title">Women's Collection</h2>
+        <div class="products" id="womenProducts"></div>
+    </section>
+
+
+    <!-- MEN COLLECTION -->
+    <section id="men">
+        <h2 class="section-title">Men's Collection</h2>
+        <div class="products" id="menProducts"></div>
+    </section>
+
+
+    <!-- GIRL BABY COLLECTION - NEW -->
+    <section id="girlbaby">
+        <h2 class="section-title">Girl Baby Collection 👧</h2>
+        <div class="products" id="girlBabyProducts"></div>
+    </section>
+
+
+    <!-- BOY BABY COLLECTION - NEW -->
+    <section id="boybaby">
+        <h2 class="section-title">Boy Baby Collection 👦</h2>
+        <div class="products" id="boyBabyProducts"></div>
+    </section>
+
+
+    <!-- WISHLIST -->
+    <section id="wishlist">
+        <h2 class="section-title">My Wishlist ❤️</h2>
+
+        <div class="item-list" id="wishlistItems">
+            Your wishlist is empty.
+        </div>
+    </section>
+
+
+    <!-- SHOPPING CART -->
+    <section id="cart">
+        <h2 class="section-title">Shopping Cart 🛒</h2>
+
+        <div class="item-list" id="cartItems">
+            Your cart is empty.
+        </div>
+
+        <h3 class="cart-total">
+            Total: ₹<span id="total">0</span>
+        </h3>
+
+        <div class="place-order-container">
+            <button class="place-order-btn"
+                    onclick="placeOrder()">
+                Place Order
+            </button>
+        </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+
+        <p>Email: fashionworld@gmail.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Address: Chennai, Tamil Nadu, India</p>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Fashion World. All Rights Reserved.</p>
+        <p>Style • Elegance • Fashion</p>
+    </footer>
+
+</div>
+
+
+<script>
+
+/* LOGIN FUNCTION */
+function login(event) {
+    event.preventDefault();
+
+    let username =
+        document.getElementById("username").value.trim();
+
+    let email =
+        document.getElementById("email").value.trim();
+
+    let password =
+        document.getElementById("password").value;
+
+    if (username && email && password.length >= 6) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("shopPage").style.display = "block";
+
+        displayProducts();
+        window.scrollTo(0, 0);
+
+    } else {
+        document.getElementById("errorMessage").innerText =
+            "Please enter valid login details.";
+    }
+}
+
+
+/* PRODUCT DETAILS */
+const products = [
+
+    /* WOMEN PRODUCTS */
+    {
+        id: 1,
+        name: "Women's Pink Dress",
+        price: 1499,
+        category: "women",
+        image: "images.jpg"
+    },
+    {
+        id: 2,
+        name: "Women's Fashion Top",
+        price: 899,
+        category: "women",
+        image: "images2.jpg"
+    },
+    {
+        id: 3,
+        name: "Women's Traditional Wear",
+        price: 1999,
+        category: "women",
+        image: "wm.jpg"
+    },
+
+    /* MEN PRODUCTS */
+    {
+        id: 4,
+        name: "Men's Casual Shirt",
+        price: 1099,
+        category: "men",
+        image: "men3.jpg"
+    },
+    {
+        id: 5,
+        name: "Men's Formal Outfit",
+        price: 1799,
+        category: "men",
+        image: "men2.jpg"
+    },
+    {
+        id: 6,
+        name: "Men's T-Shirt",
+        price: 699,
+        category: "men",
+        image: "men1.jpg"
+    },
+
+    /* GIRL BABY PRODUCTS - NEW */
+    {
+        id: 7,
+        name: "Baby Girl Pink Frock",
+        price: 599,
+        category: "girlbaby",
+        image: "girlbaby1.jpg"
+    },
+    {
+        id: 8,
+        name: "Baby Girl Party Wear",
+        price: 899,
+        category: "girlbaby",
+        image: "girlbaby2.jpg"
+    },
+    {
+        id: 9,
+        name: "Baby Girl Floral Dress",
+        price: 749,
+        category: "girlbaby",
+        image: "girlbaby3.jpg"
+    },
+
+    /* BOY BABY PRODUCTS - NEW */
+    {
+        id: 10,
+        name: "Baby Boy Casual Set",
+        price: 599,
+        category: "boybaby",
+        image: "boybaby1.jpg"
+    },
+    {
+        id: 11,
+        name: "Baby Boy Shirt and Shorts",
+        price: 799,
+        category: "boybaby",
+        image: "boybaby2.jpg"
+    },
+    {
+        id: 12,
+        name: "Baby Boy Party Wear",
+        price: 999,
+        category: "boybaby",
+        image: "boybaby3.jpg"
+    }
+
+];
+
+
+/* CART AND WISHLIST */
+let cart = [];
+let wishlist = [];
+
+
+/* DISPLAY PRODUCTS */
+function displayProducts(list = products) {
+
+    let womenArea = document.getElementById("womenProducts");
+    let menArea = document.getElementById("menProducts");
+    let girlArea = document.getElementById("girlBabyProducts");
+    let boyArea = document.getElementById("boyBabyProducts");
+
+    womenArea.innerHTML = "";
+    menArea.innerHTML = "";
+    girlArea.innerHTML = "";
+    boyArea.innerHTML = "";
+
+    list.forEach(product => {
+
+        let card = `
+            <div class="product">
+
+                <div class="product-image">
+                    <img src="${product.image}"
+                         alt="${product.name}"
+                         onerror="this.style.display='none';
+                         this.nextElementSibling.style.display='flex';">
+
+                    <div class="image-placeholder">
+                        <span>👗</span>
+                        <p>Image not found</p>
+                    </div>
+                </div>
+
+                <h3>${product.name}</h3>
+
+                <p>₹${product.price}</p>
+
+                <div class="product-buttons">
+
+                    <button onclick="addToCart(${product.id})">
+                        Add to Cart
+                    </button>
+
+                    <button onclick="addToWishlist(${product.id})">
+                        ❤️ Wishlist
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        if (product.category === "women") {
+            womenArea.innerHTML += card;
+        }
+
+        else if (product.category === "men") {
+            menArea.innerHTML += card;
+        }
+
+        else if (product.category === "girlbaby") {
+            girlArea.innerHTML += card;
+        }
+
+        else if (product.category === "boybaby") {
+            boyArea.innerHTML += card;
+        }
+
+    });
+
+}
+
+
+/* SHOP NOW BUTTON */
+function goToWomen() {
+    document.getElementById("women").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+/* ADD TO CART */
+function addToCart(id) {
+
+    let product = products.find(p => p.id === id);
+
+    let existing = cart.find(item => item.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({...product, quantity: 1});
+    }
+
+    updateCart();
+
+    alert("Product added to cart!");
+}
+
+
+/* UPDATE CART */
+function updateCart() {
+
+    let cartArea = document.getElementById("cartItems");
+    let total = 0;
+
+    if (cart.length === 0) {
+        cartArea.innerHTML = "Your cart is empty.";
+    }
+
+    else {
+        cartArea.innerHTML = "";
+
+        cart.forEach(item => {
+
+            total += item.price * item.quantity;
+
+            cartArea.innerHTML += `
+                <div class="item-row">
+
+                    <span>
+                        ${item.name} - ₹${item.price}
+                        × ${item.quantity}
+                    </span>
+
+                    <div>
+                        <button onclick="changeQuantity(${item.id}, -1)">
+                            −
+                        </button>
+
+                        <button onclick="changeQuantity(${item.id}, 1)">
+                            +
+                        </button>
+
+                        <button onclick="removeFromCart(${item.id})">
+                            Remove
+                        </button>
+                    </div>
+
+                </div>
+            `;
+        });
+    }
+
+    document.getElementById("total").innerText = total;
+}
+
+
+/* PLACE ORDER */
+function placeOrder() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty. Please add products before placing an order.");
+        return;
+    }
+
+    alert("Your Order Placed Successfully!");
+
+    cart = [];
+
+    updateCart();
+}
+
+
+/* CHANGE QUANTITY */
+function changeQuantity(id, amount) {
+
+    let item = cart.find(p => p.id === id);
+
+    if (item) {
+
+        item.quantity += amount;
+
+        if (item.quantity <= 0) {
+            cart = cart.filter(p => p.id !== id);
+        }
+    }
+
+    updateCart();
+}
+
+
+/* REMOVE FROM CART */
+function removeFromCart(id) {
+
+    cart = cart.filter(p => p.id !== id);
+
+    updateCart();
+}
+
+
+/* ADD TO WISHLIST */
+function addToWishlist(id) {
+
+    let product = products.find(p => p.id === id);
+
+    if (!wishlist.find(p => p.id === id)) {
+
+        wishlist.push(product);
+
+        alert("Product added to Wishlist!");
+
+    } else {
+
+        alert("Product is already in Wishlist!");
+    }
+
+    updateWishlist();
+}
+
+
+/* UPDATE WISHLIST */
+function updateWishlist() {
+
+    let area = document.getElementById("wishlistItems");
+
+    if (wishlist.length === 0) {
+
+        area.innerHTML = "Your wishlist is empty.";
+
+    } else {
+
+        area.innerHTML = "";
+
+        wishlist.forEach(item => {
+
+            area.innerHTML += `
+                <div class="item-row">
+
+                    <span>
+                        ${item.name} - ₹${item.price}
+                    </span>
+
+                    <button onclick="removeFromWishlist(${item.id})">
+                        Remove
+                    </button>
+
+                </div>
+            `;
+        });
+    }
+}
+
+
+/* REMOVE FROM WISHLIST */
+function removeFromWishlist(id) {
+
+    wishlist = wishlist.filter(p => p.id !== id);
+
+    updateWishlist();
+}
+
+
+/* SEARCH PRODUCTS */
+function searchProducts() {
+
+    let searchText =
+        document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    let filtered = products.filter(product =>
+        product.name.toLowerCase().includes(searchText)
+    );
+
+    displayProducts(filtered);
+}
+
+</script>
+
+</body>
+</html>
